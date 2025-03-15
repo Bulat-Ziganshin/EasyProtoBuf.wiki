@@ -42,16 +42,21 @@ Person person2 = easypb::decode<Person>(protobuf_msg);
 ```
 
 Вы можете заставить CodeGen использовать другие типы вместо string/vector, например
-`codegen  -s std::string_view  -r std::deque  ...`:
+с опциями `-s std::string_view  -r std::list` получим:
 ```cpp
     std::string_view name;
     int32_t age = 0;
-    std::deque<std::string_view> pets;
+    std::list<std::string_view> pets;
 ```
-... но будьте осторожны со string_view - при декодировании оно просто сохранит
-ссылки на части декодируемого буфера. С одной стороны, это гораздо эффективней,
-но с другой вам придётся обеспечить, чтобы буфер не был удалён/перемещён пока
-используются эти string_view.
+... но будьте осторожны со string_view - при декодировании
+в эти поля запишутся ссылки на части той строки, которую вы передали в easypb::decode.
+С одной стороны, это гораздо эффективней - декодер не будет выделять отдельную память
+для каждой std::string. С другой стороны, при этом вы должны сами проследить,
+чтобы исходная строка не была удалена/перемещена пока используются эти string_view.
+Кстати, и сам CodeGen использует этот трюк.
 
 В будущем мы планируем добавить per-field type customization.
 
+to do:
+1. add map field to the basic example (once they are implemented by CodeGen)
+2. add Department{Person, repeated Department} as the next step
