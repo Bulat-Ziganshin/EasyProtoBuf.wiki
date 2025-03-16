@@ -1,4 +1,4 @@
-Let me demonstrate this with an example. Let’s create the following `.proto` file:
+Let me demonstrate this with an example. Let’s create the following `tutorial.proto` file:
 ```proto
 message Person
 {
@@ -8,10 +8,10 @@ message Person
 }
 ```
 
-We use `protoc` and `CodeGen` to "compile" it:
+Then use `protoc` and `CodeGen` to "compile" it:
 ```
-protoc ...
-codegen ...
+protoc tutorial.proto -otutorial.pbs
+codegen tutorial.pbs >tutorial.pb.cpp
 ```
 
 `CodeGen` will generate a C++ struct and (de)serialization functions from it:
@@ -51,8 +51,9 @@ In the future, we plan to add per-field type customization.
 **To do:**
 1. Add a map field to the basic example (once they are implemented by `CodeGen`).
 2. Add `Department{Person, repeated Department}` as the next step.
-
-
+3. Setting default values, and there is always a default value
+4. Working with has_ fields
+5. Requirements for the types used in -s and -r (or just write them in full docs)
 
 
 ***
