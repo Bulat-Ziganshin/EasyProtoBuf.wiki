@@ -17,11 +17,17 @@ and return this object once encoding is finished (use std::any?)
 
 
 Codegen:
-1. Support for maps, enums, and one-of fields. The library can already deal with them all.
+1. Learn the ProtoBuf rules of using non-local type names
+
+1. Support for maps, enums, and nested types. The library can already deal with them all.
 The final goal is dog-feeding - Codegen should be able to generate descriptor.pb.cpp
 
 2. Allow to specify C++ type for each message field individually
 
 3. Own .proto parsing, which would allow to use Codegen directly w/o ProtoC
+
+4. Develop a model for translation of one-of fields
+
+5. Explore the generation of shared_ptr for nested data structures
 
 
